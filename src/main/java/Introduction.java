@@ -7,5 +7,8 @@ public class Introduction {
         socialNetwork.addEdge(1, 4, 2);
         socialNetwork.addEdge(2, 5, 1);
         socialNetwork.printGraph();
+        socialNetwork.removeEdge(0, 2);
+        socialNetwork.printGraph();
+        socialNetwork.removeEdge(12, 2);
     }
 }
