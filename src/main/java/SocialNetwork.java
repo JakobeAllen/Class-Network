@@ -1,8 +1,10 @@
 import java.util.LinkedList;
+import java.util.PriorityQueue;
+import java.util.Comparator;
+import java.util.Arrays;
 
 public class SocialNetwork {
     private LinkedList<Edge>[] adjacencyList;
-    private int vertices;
 
     public SocialNetwork() {
         adjacencyList = new LinkedList[10];
@@ -12,20 +14,37 @@ public class SocialNetwork {
     }
 
     public void addEdge(int source, int destination, int weight) {
-        Edge edge = new Edge(source, destination, weight);
-        System.out.println("Edge added between " + source + " --> " + destination + " with a weight of " + weight + ".");
-        adjacencyList[source].add(edge);
+        try {
+            if (source >= adjacencyList.length || source < 0) {
+                throw new IndexOutOfBoundsException("The point:  " + source + " is not a valid source part in the sequence");
+            }
+            if(destination >= adjacencyList.length || destination < 0 ){
+                throw new IndexOutOfBoundsException("The point:  " + destination + " is not a valid destination part in the sequence");
+            }
+            Edge edge = new Edge(source, destination, weight);
+            System.out.println("Edge added between " + source + " --> " + destination + " with a weight of " + weight + ".");
+            adjacencyList[source].add(edge);
+        } catch (IndexOutOfBoundsException e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     public void removeEdge(int source, int destination){
         try {
+            if (source >= adjacencyList.length || source < 0) {
+                throw new IndexOutOfBoundsException("The source point: " + source + " is not a valid vertex in the graph");
+            }
+            if(destination >= adjacencyList.length || destination < 0 ){
+                throw new IndexOutOfBoundsException("The destination point: " + destination + " is not a valid vertex part in the sequence");
+            }
+
             LinkedList<Edge> connections = adjacencyList[source];
             boolean connectionFound = false;
             for (Edge edge: connections){
-               if (edge.destination == destination) {
+                if (edge.destination == destination) {
                     adjacencyList[source].remove(edge);
                     connectionFound = true;
-               }
+                }
             }
 
             if(connectionFound) {
@@ -34,7 +53,7 @@ public class SocialNetwork {
                 System.out.println("Could not find a connection between " + source + " to " + destination);
             }
         } catch (IndexOutOfBoundsException e) {
-            System.out.println("Bad source index found. ");
+            System.out.println(e.getMessage());
         }
     }
 
@@ -45,6 +64,37 @@ public class SocialNetwork {
                 System.out.print("[" + edge.destination + ", weight=" + edge.weight + "] ");
             }
             System.out.println();
+        }
+    }
+
+    public void dijkstra(int startVertex) {
+        int[] distances = new int[adjacencyList.length];
+
+        for(int i = 0; i < distances.length; i++) {
+            distances[i] = Integer.MAX_VALUE;
+        }
+
+        distances[startVertex] = 0;
+
+        PriorityQueue<Edge> pq = new PriorityQueue<>(Comparator.comparingInt(edge -> edge.weight));
+        pq.add(new Edge(startVertex, startVertex, 0));
+
+        while (!pq.isEmpty()) {
+            Edge currentEdge = pq.poll();
+            int currentVertex = currentEdge.destination;
+
+            for (Edge edge : adjacencyList[currentVertex]) {
+                int newDist = distances[currentVertex] + edge.weight;
+                if (newDist < distances[edge.destination]) {
+                    distances[edge.destination] = newDist;
+                    pq.add(new Edge(currentVertex, edge.destination, newDist));
+                }
+            }
+        }
+
+        System.out.println("Shortest paths from vertex " + startVertex + ":");
+        for (int i = 0; i < distances.length; i++) {
+            System.out.println("To vertex " + i + " - Distance: " + distances[i]);
         }
     }
 }
