@@ -9,6 +9,6 @@ public class Introduction {
         socialNetwork.addEdge(4, 6, 1);
         socialNetwork.printGraph();
         socialNetwork.removeEdge(100, 10);
-        socialNetwork.dijkstra(1);
+        socialNetwork.dijkstra(1, 3);
     }
 }

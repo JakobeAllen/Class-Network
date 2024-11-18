@@ -67,14 +67,18 @@ public class SocialNetwork {
         }
     }
 
-    public void dijkstra(int startVertex) {
+    public void dijkstra(int startVertex, int endVertex) {
         int[] distances = new int[adjacencyList.length];
+        int[] pathCount = new int[adjacencyList.length]; // Array to store the number of nodes on each path
 
+        // Fill items
         for(int i = 0; i < distances.length; i++) {
             distances[i] = Integer.MAX_VALUE;
+            pathCount[i] = 0;
         }
 
         distances[startVertex] = 0;
+        pathCount[startVertex] = 1;
 
         PriorityQueue<Edge> pq = new PriorityQueue<>(Comparator.comparingInt(edge -> edge.weight));
         pq.add(new Edge(startVertex, startVertex, 0));
@@ -87,16 +91,20 @@ public class SocialNetwork {
                 int newDist = distances[currentVertex] + edge.weight;
                 if (newDist < distances[edge.destination]) {
                     distances[edge.destination] = newDist;
+                    pathCount[edge.destination] = pathCount[currentVertex] + 1; // Update node count
                     pq.add(new Edge(currentVertex, edge.destination, newDist));
                 }
             }
         }
 
-        System.out.println("Shortest paths from vertex " + startVertex + ":");
-        for (int i = 0; i < distances.length; i++) {
-            System.out.println("To vertex " + i + " - Distance: " + distances[i]);
+        // Print the distance of the startVertex to the endVertex
+        if(distances[endVertex] == Integer.MAX_VALUE) {
+            System.out.println("There is no path between " + startVertex + " and " + endVertex);
+        } else {
+            System.out.println("The shortest path between " + startVertex + " and " + endVertex + " is " + distances[endVertex] + " with " + pathCount[endVertex] + " nodes in the path");
         }
     }
+
 }
 
 class Edge {
