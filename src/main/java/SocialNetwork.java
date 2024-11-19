@@ -143,6 +143,18 @@ public class SocialNetwork {
             System.out.println("The shortest path between " + startVertex + " and " + endVertex + " is " + distances[endVertex] + " with " + pathCount[endVertex] + " nodes in the path");
         }
     }
+
+    public int getWaitTime(int enrollmentID) {
+        // to correspond to the off by one
+        enrollmentID--;
+        return vertices[enrollmentID] != null ? vertices[enrollmentID].waitTime : -1;
+    }
+
+    public String getStudentName(int enrollmentID) {
+        // To correspond to the off one by index
+        enrollmentID--;
+        return vertices[enrollmentID] != null ? vertices[enrollmentID].name : "Not found";
+    }
 }
 
 class Edge {
