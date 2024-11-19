@@ -1,12 +1,22 @@
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.util.Comparator;
-import java.util.LinkedList;
-import java.util.PriorityQueue;
-import java.util.Scanner;
+import java.util.*;
 
 public class SocialNetwork {
+    /**
+     * The index corresponds to the enrollment ID - 1
+     *
+     * ex: Ehsan Agha Ebrahimi, enrollment ID is 1, so the index in the adjacency list corresponding
+     * would be 0 to get all their edges.
+     */
     private LinkedList<Edge>[] adjacencyList;
+
+    /**
+     * The index corresponds to the enrollment ID - 1
+     *
+     * ex: Ehsan Agha Ebrahimi, enrollment ID is 1, so the index in the adjacency list corresponding
+     * would be 0 to get information about their data points.
+     */
     private Vertex[] vertices;
 
 
@@ -70,18 +80,23 @@ public class SocialNetwork {
 
     public void removeEdge(int source, int destination) {
         try {
-            if (source >= adjacencyList.length || source < 0) {
+            if (source >= adjacencyList.length + 1 || source < 0) {
                 throw new IndexOutOfBoundsException("The source point: " + source + " is not a valid vertex in the graph");
             }
-            if (destination >= adjacencyList.length || destination < 0) {
+            if (destination >= adjacencyList.length + 1 || destination < 0) {
                 throw new IndexOutOfBoundsException("The destination point: " + destination + " is not a valid vertex part in the sequence");
             }
 
-            LinkedList<Edge> connections = adjacencyList[source];
+            int sourceIndex = source - 1;
+            int destinationIndex = destination - 1;
+
+            LinkedList<Edge> connections = adjacencyList[sourceIndex];
             boolean connectionFound = false;
-            for (Edge edge : connections) {
-                if (edge.destination == destination) {
-                    adjacencyList[source].remove(edge);
+            Iterator<Edge> iterator = connections.iterator();
+            while (iterator.hasNext()) {
+                Edge edge = iterator.next();
+                if (edge.destination == destinationIndex) {
+                    iterator.remove();
                     connectionFound = true;
                 }
             }
@@ -96,13 +111,22 @@ public class SocialNetwork {
         }
     }
 
-    public void printGraph() {
-        for (int i = 0; i < adjacencyList.length; i++) {
-            System.out.print(vertices[i].name + " (" + vertices[i].id + ") is connected to: ");
-            for (Edge edge : adjacencyList[i]) {
-                System.out.print("[" + (edge.destination + 1) + ", weight=" + edge.weight + "] ");
+    public void printNetwork(int enrollmentId ) {
+        LinkedList<Edge> edges = adjacencyList[enrollmentId - 1];
+        Iterator<Edge> connections = edges.iterator();
+
+        // User information
+        Vertex vertex = vertices[enrollmentId - 1];
+        String name = vertex.name;
+
+        if(edges.isEmpty()) {
+            System.out.println("The user " + name + " (" + enrollmentId + ") has no one in their network.");
+        } else {
+            System.out.println("The user " + name + "(" + enrollmentId + ") has the following connections: ");
+            while (connections.hasNext()) {
+                Edge edge = connections.next();
+                System.out.println("\t " + (edge.destination + 1) + " [Wait time = " +  edge.weight + "]");
             }
-            System.out.println();
         }
     }
 
@@ -145,7 +169,7 @@ public class SocialNetwork {
     }
 
     public int getWaitTime(int enrollmentID) {
-        // to correspond to the off by one
+        // to correspond to the off by one via the index
         enrollmentID--;
         return vertices[enrollmentID] != null ? vertices[enrollmentID].waitTime : -1;
     }
@@ -174,6 +198,9 @@ class Edge {
     }
 }
 
+/*
+Represents each individual vertex on the graph with additional data.
+ */
 class Vertex {
     int id;
     String name;

@@ -8,9 +8,9 @@ public class Introduction {
 
     public static void main(String[] args) {
         initializeConnections();
-        socialNetwork.printGraph();
-        System.out.println(socialNetwork.getStudentName(6));
-        System.out.println(socialNetwork.getWaitTime(6));
+        socialNetwork.printNetwork(114);
+        socialNetwork.removeEdge(114, 46);
+        socialNetwork.printNetwork(114);
     }
 
     private static void initializeConnections() {
