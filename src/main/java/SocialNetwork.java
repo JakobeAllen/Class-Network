@@ -1,16 +1,55 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.PriorityQueue;
-import java.util.Comparator;
-import java.util.Arrays;
+import java.util.Scanner;
 
 public class SocialNetwork {
     private LinkedList<Edge>[] adjacencyList;
+    private Vertex[] vertices;
+
 
     public SocialNetwork() {
-        adjacencyList = new LinkedList[10];
+        adjacencyList = new LinkedList[114];
+        vertices = new Vertex[114];
         for (int i = 0; i < adjacencyList.length; i++) {
             adjacencyList[i] = new LinkedList<>();
         }
+
+        loadData();
+    }
+
+    /**
+     * Read the CSV data in from the students.csv file.
+     */
+    private void loadData() {
+        try {
+            File file = new File("students.csv");
+            Scanner fileScanner = new Scanner(file);
+
+            // Read the CSV data
+            while (fileScanner.hasNextLine()) {
+                String row =  fileScanner.nextLine();
+                String[] data = row.split(",");
+
+                if(!data[0].equalsIgnoreCase("Enrollment")) {
+                    int enrollmentId = Integer.parseInt(data[0]);
+                    String fullName = data[1] + " " + data[2];
+                    int waitTime = Integer.parseInt(data[3]);
+
+                    // Add the corresponding information to the list.
+                    vertices[enrollmentId - 1] = new Vertex(enrollmentId, fullName, waitTime);
+                }
+            }
+
+        } catch (FileNotFoundException e) {
+            System.out.println("File 'students.csv' couldn't be found in the directory.");
+        } catch (Exception e ) {
+            e.printStackTrace();
+        }
+
+        System.out.println("Successfully loaded the data from the 'students.csv' file ");
     }
 
     public void addEdge(int source, int destination, int weight) {
@@ -18,7 +57,7 @@ public class SocialNetwork {
             if (source >= adjacencyList.length || source < 0) {
                 throw new IndexOutOfBoundsException("The point:  " + source + " is not a valid source part in the sequence");
             }
-            if(destination >= adjacencyList.length || destination < 0 ){
+            if (destination >= adjacencyList.length || destination < 0) {
                 throw new IndexOutOfBoundsException("The point:  " + destination + " is not a valid destination part in the sequence");
             }
             Edge edge = new Edge(source, destination, weight);
@@ -29,25 +68,25 @@ public class SocialNetwork {
         }
     }
 
-    public void removeEdge(int source, int destination){
+    public void removeEdge(int source, int destination) {
         try {
             if (source >= adjacencyList.length || source < 0) {
                 throw new IndexOutOfBoundsException("The source point: " + source + " is not a valid vertex in the graph");
             }
-            if(destination >= adjacencyList.length || destination < 0 ){
+            if (destination >= adjacencyList.length || destination < 0) {
                 throw new IndexOutOfBoundsException("The destination point: " + destination + " is not a valid vertex part in the sequence");
             }
 
             LinkedList<Edge> connections = adjacencyList[source];
             boolean connectionFound = false;
-            for (Edge edge: connections){
+            for (Edge edge : connections) {
                 if (edge.destination == destination) {
                     adjacencyList[source].remove(edge);
                     connectionFound = true;
                 }
             }
 
-            if(connectionFound) {
+            if (connectionFound) {
                 System.out.println("Removed the connection between " + source + " to " + destination);
             } else {
                 System.out.println("Could not find a connection between " + source + " to " + destination);
@@ -72,7 +111,7 @@ public class SocialNetwork {
         int[] pathCount = new int[adjacencyList.length]; // Array to store the number of nodes on each path
 
         // Fill items
-        for(int i = 0; i < distances.length; i++) {
+        for (int i = 0; i < distances.length; i++) {
             distances[i] = Integer.MAX_VALUE;
             pathCount[i] = 0;
         }
@@ -91,20 +130,19 @@ public class SocialNetwork {
                 int newDist = distances[currentVertex] + edge.weight;
                 if (newDist < distances[edge.destination]) {
                     distances[edge.destination] = newDist;
-                    pathCount[edge.destination] = pathCount[currentVertex] + 1; // Update node count
+                    pathCount[edge.destination] = pathCount[currentVertex] + 1;
                     pq.add(new Edge(currentVertex, edge.destination, newDist));
                 }
             }
         }
 
         // Print the distance of the startVertex to the endVertex
-        if(distances[endVertex] == Integer.MAX_VALUE) {
+        if (distances[endVertex] == Integer.MAX_VALUE) {
             System.out.println("There is no path between " + startVertex + " and " + endVertex);
         } else {
             System.out.println("The shortest path between " + startVertex + " and " + endVertex + " is " + distances[endVertex] + " with " + pathCount[endVertex] + " nodes in the path");
         }
     }
-
 }
 
 class Edge {
@@ -121,5 +159,17 @@ class Edge {
     @Override
     public String toString() {
         return String.format("There is a connection between %d -> %d with a weight of %d", source, destination, weight);
+    }
+}
+
+class Vertex {
+    int id;
+    String name;
+    int waitTime;
+
+    public Vertex(int id, String name, int waitTime) {
+        this.id = id;
+        this.name = name;
+        this.waitTime = waitTime;
     }
 }
