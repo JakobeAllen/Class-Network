@@ -11,6 +11,7 @@ public class Introduction {
         socialNetwork.printNetwork(114);
         socialNetwork.removeEdge(114, 46);
         socialNetwork.printNetwork(114);
+        socialNetwork.dijkstra(114, 12);
     }
 
     private static void initializeConnections() {
