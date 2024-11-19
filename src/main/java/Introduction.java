@@ -5,14 +5,55 @@ import java.util.Scanner;
 public class Introduction {
 
     static SocialNetwork socialNetwork = new SocialNetwork();
+    static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
         initializeConnections();
-        socialNetwork.printNetwork(114);
-        socialNetwork.removeEdge(114, 46);
-        socialNetwork.printNetwork(114);
-        socialNetwork.dijkstra(114, 12);
+
+        System.out.println("========================");
+        System.out.println("Social Network Application");
+
+        while (true) {
+            System.out.println("======================\n" +
+                    "Choose an action:\n" +
+                    "\t1) Print direct connections for a individual student. \n" +
+                    "\t2) Find quickest connection between two students \n" +
+                    "\t3) Break a direct connection between two students \n" +
+                    "\t4) Increase wait days for a student \n" +
+                    "\t5) Decrease wait days for a student \n" +
+                    "\tQ) Quit");
+            String input = scanner.nextLine();
+            if ("q".equalsIgnoreCase(input)) { // Exit on “q”
+                break;
+            }
+            int actionNumber;
+            try {
+                actionNumber = Integer.parseInt(input);
+                switch (actionNumber) {
+                    case 1:
+                        // Adds a new book order
+                        break;
+                    case 2:
+                        break;
+                    case 3:
+                        break;
+                    case 4:
+                        break;
+                    case 5:
+                        break;
+                    default:
+                        System.out.println("Invalid input.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input.");
+            } catch (Exception e) {
+                System.out.println("Invalid input/internal breaking.");
+            }
+        }
+        scanner.close();
     }
+
+
 
     private static void initializeConnections() {
         try {
@@ -30,9 +71,7 @@ public class Introduction {
                     // Add connections
                     for (int i = 3; i < data.length; i++) {
                         int nodeToConnect = Integer.parseInt(data[i]);
-                        /*
-                        Since every edge/vertex is stored at its index spot , we must subtract one.
-                         */
+                        //Since every edge/vertex is stored at its index spot , we must subtract one.
                         socialNetwork.addEdge(enrollmentId - 1, nodeToConnect - 1, waitTime);
                     }
                 }
