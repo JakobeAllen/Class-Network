@@ -42,7 +42,7 @@ public class SocialNetwork {
                     vertices[enrollmentId - 1] = new Vertex(enrollmentId, fullName, waitTime);
                 }
             }
-
+            fileScanner.close();
         } catch (FileNotFoundException e) {
             System.out.println("File 'students.csv' couldn't be found in the directory.");
         } catch (Exception e ) {
@@ -98,9 +98,9 @@ public class SocialNetwork {
 
     public void printGraph() {
         for (int i = 0; i < adjacencyList.length; i++) {
-            System.out.print("Vertex " + i + " is connected to: ");
+            System.out.print(vertices[i].name + " (" + vertices[i].id + ") is connected to: ");
             for (Edge edge : adjacencyList[i]) {
-                System.out.print("[" + edge.destination + ", weight=" + edge.weight + "] ");
+                System.out.print("[" + (edge.destination + 1) + ", weight=" + edge.weight + "] ");
             }
             System.out.println();
         }

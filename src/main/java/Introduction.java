@@ -1,12 +1,45 @@
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
 public class Introduction {
+
+    static SocialNetwork socialNetwork = new SocialNetwork();
+
     public static void main(String[] args) {
-        SocialNetwork socialNetwork = new SocialNetwork();
-        socialNetwork.addEdge(0, 1, 5);
-        socialNetwork.addEdge(0, 2, 3);
-        socialNetwork.addEdge(1, 3, 6);
-        socialNetwork.addEdge(2, 6, 12);
-        socialNetwork.addEdge(3, 4, 2);
-        socialNetwork.addEdge(4, 6, 1);
+        initializeConnections();
         socialNetwork.printGraph();
+        System.out.println(socialNetwork.getStudentName(6));
+        System.out.println(socialNetwork.getWaitTime(6));
+    }
+
+    private static void initializeConnections() {
+        try {
+            File file = new File("network.csv");
+            Scanner fileScanner = new Scanner(file);
+
+            while (fileScanner.hasNextLine()) {
+                String row = fileScanner.nextLine();
+                String[] data = row.split(",");
+
+                if(!data[0].equalsIgnoreCase("Enrollment")){
+                    int enrollmentId = Integer.parseInt(data[0]);
+                    int waitTime = socialNetwork.getWaitTime(enrollmentId);
+
+                    // Add connections
+                    for (int i = 3; i < data.length; i++) {
+                        int nodeToConnect = Integer.parseInt(data[i]);
+                        /*
+                        Since every edge/vertex is stored at its index spot , we must subtract one.
+                         */
+                        socialNetwork.addEdge(enrollmentId - 1, nodeToConnect - 1, waitTime);
+                    }
+                }
+            }
+
+            System.out.println("Initialized in the connections from 'network.csv'.");
+        } catch (FileNotFoundException e) {
+            e.printStackTrace();
+        }
     }
 }
