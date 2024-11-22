@@ -72,6 +72,11 @@ public class Introduction {
                     for (int i = 3; i < data.length; i++) {
                         int nodeToConnect = Integer.parseInt(data[i]);
                         //Since every edge/vertex is stored at its index spot , we must subtract one.
+
+                        if(enrollmentId == nodeToConnect) {
+                            System.out.println("Skipping connection between " + enrollmentId + " and " + nodeToConnect + " since they are the same.");
+                            continue;
+                        }
                         socialNetwork.addEdge(enrollmentId - 1, nodeToConnect - 1, waitTime);
                     }
                 }

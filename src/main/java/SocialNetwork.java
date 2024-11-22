@@ -75,7 +75,7 @@ public class SocialNetwork {
                 throw new IndexOutOfBoundsException("The point:  " + destination + " is not a valid destination part in the sequence");
             }
             Edge edge = new Edge(source, destination, weight);
-            System.out.println("Edge added between " + source + " --> " + destination + " with a weight of " + weight + ".");
+            System.out.println("Edge added between " + (source + 1) + " --> " + (destination + 1)+ " with a weight of " + weight + ".");
             adjacencyList[source].add(edge);
         } catch (IndexOutOfBoundsException e) {
             System.out.println(e.getMessage());
