@@ -31,9 +31,10 @@ public class Introduction {
                 actionNumber = Integer.parseInt(input);
                 switch (actionNumber) {
                     case 1:
-                        // Adds a new book order
+                        studentNetwork();
                         break;
                     case 2:
+                        studentLink();
                         break;
                     case 3:
                         break;
@@ -53,7 +54,19 @@ public class Introduction {
         scanner.close();
     }
 
+    public static void studentNetwork(){
+        System.out.println("Enter Student Enrollment ID: ");
+        int enrollmentID = Integer.parseInt(scanner.nextLine());
+        socialNetwork.printNetwork(enrollmentID);
+    }
 
+    public static void studentLink(){
+        System.out.println("Enter First Student's Enrollment ID");
+        int startenrollmentID = Integer.parseInt(scanner.nextLine());
+        System.out.println("Enter Second Student's Enrollment ID");
+        int endenrollmentID = Integer.parseInt(scanner.nextLine());
+        socialNetwork.dijkstra(startenrollmentID, endenrollmentID);
+    }
 
     private static void initializeConnections() {
         try {
