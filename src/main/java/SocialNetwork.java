@@ -137,33 +137,43 @@ public class SocialNetwork {
     public void dijkstra(int startVertex, int endVertex) {
         int[] distances = new int[adjacencyList.length];
         boolean[] visited = new boolean[adjacencyList.length];
-        int[] previous = new int[adjacencyList.length];
 
-        for(int i = 0; i < distances.length; i++) {
+        for (int i = 0; i < distances.length; i++) {
             distances[i] = Integer.MAX_VALUE;
-            previous[i] = -1;
         }
 
         int startVertexIndex = startVertex - 1;
         int endVertexIndex = endVertex - 1;
+
+        if (startVertexIndex < 0 || startVertexIndex >= adjacencyList.length) {
+            throw new IndexOutOfBoundsException("The start vertex " + startVertex + " is not valid");
+        }
+        if (endVertexIndex < 0 || endVertexIndex >= adjacencyList.length) {
+            throw new IndexOutOfBoundsException("The end vertex " + endVertex + " is not valid");
+        }
 
         distances[startVertexIndex] = 0;
 
         PriorityQueue<Edge> pq = new PriorityQueue<>(Comparator.comparingInt(edge -> edge.weight));
         pq.add(new Edge(startVertexIndex, startVertexIndex, 0));
 
+        int[] pathLengths = new int[adjacencyList.length];
+        pathLengths[startVertexIndex] = 1;
+
         while (!pq.isEmpty()) {
             Edge currentEdge = pq.poll();
             int currentVertex = currentEdge.destination;
 
-            if (visited[currentVertex]) continue;
+            if (visited[currentVertex]) {
+                continue;
+            };
             visited[currentVertex] = true;
 
             for (Edge edge : adjacencyList[currentVertex]) {
                 int newDist = distances[currentVertex] + edge.weight;
                 if (newDist < distances[edge.destination]) {
                     distances[edge.destination] = newDist;
-                    previous[edge.destination] = currentVertex;
+                    pathLengths[edge.destination] = pathLengths[currentVertex] + 1;
                     pq.add(new Edge(currentVertex, edge.destination, newDist));
                 }
             }
@@ -171,21 +181,13 @@ public class SocialNetwork {
 
         // Print the distance and number of nodes along the shortest path
         if (distances[endVertexIndex] == Integer.MAX_VALUE) {
-            System.out.println("There is no path between " + getStudentName(startVertex) + " (" +  startVertex
+            System.out.println("There is no path between " + getStudentName(startVertex) + " (" + startVertex
                     + ") and " + getStudentName(endVertex) + " (" + endVertex + ")");
         } else {
             System.out.println("The shortest path between " + getStudentName(startVertex) + " (" + startVertex + ") and "
-                    + getStudentName(endVertex) + " (" +endVertex + ") is " + distances[endVertexIndex] + " days.");
+                    + getStudentName(endVertex) + " (" + endVertex + ") is " + distances[endVertexIndex] + " days.");
 
-            // Trace back the path to count the number of nodes
-            int count = 0;
-            int current = endVertexIndex;
-            while (current != -1) {
-                count++;
-                current = previous[current];
-            }
-
-            System.out.println("The number of nodes along the shortest path is " + count);
+            System.out.println("The number of nodes along the shortest path is " + pathLengths[endVertexIndex]);
         }
     }
 
