@@ -189,24 +189,17 @@ public class SocialNetwork {
         }
     }
 
-    //TODO: Need to ask Dr. Bansal for additional information on how he wants to implement this.
     public void increaseWaitTime(int enrollmentID, int days) {
-        // to correspond to the off by one via the index
-        enrollmentID--;
-
         try {
-            if (vertices[enrollmentID] != null) {
-                vertices[enrollmentID].waitTime += days;
+            int index = enrollmentID - 1;
+            if (vertices[index] != null) {
+                vertices[index].waitTime += days;
 
-                for(LinkedList<Edge> edges : adjacencyList) {
-                    for(Edge edge : edges) {
-                        if(edge.destination == enrollmentID) {
-                            edge.weight += days;
-                        }
-                    }
+                for(Edge edges : adjacencyList[index]) {
+                    edges.weight += days;
                 }
 
-                System.out.println("Successfully increased the wait time for " + vertices[enrollmentID].name + " to " + vertices[enrollmentID].waitTime + " days.");
+                System.out.println("Successfully increased the wait time for " + vertices[index].name + " to " + vertices[index].waitTime + " days.");
             } else {
                 System.out.println("Could not find the student with the enrollment ID: " + enrollmentID);
             }
@@ -216,7 +209,6 @@ public class SocialNetwork {
             }
         }
     }
-
 
     public int getWaitTime(int enrollmentID) {
         // to correspond to the off by one via the index
