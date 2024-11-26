@@ -109,6 +109,7 @@ public class SocialNetwork {
                 if (edge.destination == destinationIndex) {
                     iterator.remove(); //Remove the connection
                     connectionFound = true;
+                    break;
                 }
             }
 
@@ -137,7 +138,7 @@ public class SocialNetwork {
             System.out.println("The user " + name + "(" + enrollmentId + ") has the following connections: ");
             while (connections.hasNext()) {
                 Edge edge = connections.next();
-                System.out.println("\t " + (edge.destination + 1) + " [Wait time = " +  edge.weight + "]");
+                System.out.println("\t "  + getStudentName(edge.destination + 1) + " ("+ (edge.destination + 1) + ") [Wait time = " +  edge.weight + "]");
             }
         }
     }
@@ -235,7 +236,7 @@ public class SocialNetwork {
                     edges.weight -= days;
                 }
 
-                System.out.println("Successfully increased the wait time for " + vertices[index].name + " to " + vertices[index].waitTime + " days.");
+                System.out.println("Successfully decrease the wait time for " + vertices[index].name + " to " + vertices[index].waitTime + " days.");
             } else {
                 System.out.println("Could not find the student with the enrollment ID: " + enrollmentID);
             }
