@@ -148,7 +148,8 @@ public class SocialNetwork {
         boolean[] visited = new boolean[adjacencyList.length];
 
         for (int i = 0; i < distances.length; i++) {
-            distances[i] = Integer.MAX_VALUE; //Start with high wait times
+            // Set the start value to infinity
+            distances[i] = Integer.MAX_VALUE;
         }
 
         int startVertexIndex = startVertex - 1;

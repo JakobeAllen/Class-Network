@@ -118,7 +118,7 @@ public class Introduction {
             }
             socialNetwork.increaseWaitTime(enrollmentID, days); //Increase wait time
         } catch (NumberFormatException e) {
-        System.out.println("Invalid Input. Please enter a valid number");
+            System.out.println("Invalid Input. Please enter a valid number");
         }
     }
 
